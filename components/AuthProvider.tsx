@@ -1,11 +1,14 @@
 "use client";
 
-import { createContext, useContext, useEffect, ReactNode } from "react";
-import { useRouter, usePathname } from "next/navigation";
 import {
-  auth,
-  onAuthStateChanged,
-} from "@/utils/firebase.browser";
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  ReactNode,
+} from "react";
+import { useRouter, usePathname } from "next/navigation";
+import { auth, onAuthStateChanged } from "@/utils/firebase.browser";
 import type { User } from "firebase/auth";
 
 interface AuthContextType {
@@ -16,15 +19,19 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
   const router = useRouter();
   const pathname = usePathname();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+      setLoading(false);
       if (currentUser) {
         // Set auth cookie for middleware
         document.cookie = "auth_user=true; path=/; max-age=2592000"; // 30 days
-        
+
         // If on login page, redirect to home
         if (pathname === "/") {
           router.push("/home");
@@ -32,7 +39,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       } else {
         // Remove auth cookie when signed out
         document.cookie = "auth_user=; path=/; max-age=0";
-        
+
         // If on protected route, redirect to login
         if (pathname !== "/") {
           router.push("/");
@@ -44,7 +51,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [pathname, router]);
 
   return (
-    <AuthContext.Provider value={{ user: null, loading: false }}>
+    <AuthContext.Provider value={{ user, loading }}>
       {children}
     </AuthContext.Provider>
   );
