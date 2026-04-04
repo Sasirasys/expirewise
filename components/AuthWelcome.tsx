@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   auth,
@@ -14,6 +15,7 @@ export default function AuthWelcome() {
   const [user, setUser] = useState<User | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -30,6 +32,7 @@ export default function AuthWelcome() {
 
     try {
       await signInWithGoogle();
+      router.push("/home");
     } catch (authError) {
       setError("Unable to sign in with Google. Please try again.");
     } finally {
@@ -51,7 +54,7 @@ export default function AuthWelcome() {
   }
 
   return (
-    <div className="flex flex-col items-center justify-center gap-6 rounded-3xl border border-black/10 bg-white/90 p-10 shadow-lg">
+    <div className="flex flex-col items-center justify-center gap-6 rounded-3xl ">
       <div className="space-y-4 text-center">
         <h1 className="text-4xl font-bold text-black">Welcome to ExpireWise</h1>
         <p className="text-lg text-zinc-600 max-w-lg">
