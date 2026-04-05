@@ -38,7 +38,6 @@ export default function Home() {
         });
       });
       setIngredients(ingredientsData);
-      console.log(ingredientsData);
     } catch (error) {
       console.error("Error fetching ingredients:", error);
     } finally {
@@ -47,25 +46,33 @@ export default function Home() {
   };
 
   const onGenerateMeal = async () => {
+    if (!user) return;
+    if (!ingredients) {
+      setAiReply({
+        reason: "Please input your ingredients first!",
+        menuName: "",
+        recipeText: `No ingredients`,
+      });
+      return;
+    }
     setAiReply(undefined);
     setLoading(true);
-    await setTimeout(async () => {
-      setAiReply({
-        reason: "based on your ingredients, chicken is going to expire soon",
-        menuName: "Baked Chicken",
-        recipeText: `# ingredients  
-## steps  
-1.asdfaodjf  
-2.ladjlfja  
-3.ajofjosaf
-
-# This is a Heading
-- Item 1
-- Item 2
-`,
-      });
-      setLoading(false);
-    }, 100);
+    const response = await fetch("/api/call-agent", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        userId: user.uid,
+        textInput: textInput,
+        ingredients: ingredients,
+      }), // Body must be a string or Buffer
+    });
+    console.log("res", response);
+    const data = await response.json();
+    console.log(data);
+    setAiReply(data);
+    setLoading(false);
   };
 
   useEffect(() => {
