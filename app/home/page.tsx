@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { AIReply, IngredientForAI } from "@/app/interface";
 import { expiryStatus } from "@/utils/expiryStatus";
 import Link from "next/link";
+import ReactMarkdown from "react-markdown";
 
 export default function Home() {
   const { user } = useAuth();
@@ -15,6 +16,7 @@ export default function Home() {
     IngredientForAI[] | undefined
   >();
   const [loading, setLoading] = useState(true);
+  const [textInput, setTextInput] = useState("");
   const [aiReply, setAiReply] = useState<AIReply | undefined>();
 
   const fetchIngredients = async () => {
@@ -44,6 +46,28 @@ export default function Home() {
     }
   };
 
+  const onGenerateMeal = async () => {
+    setAiReply(undefined);
+    setLoading(true);
+    await setTimeout(async () => {
+      setAiReply({
+        reason: "based on your ingredients, chicken is going to expire soon",
+        menuName: "Baked Chicken",
+        recipeText: `# ingredients  
+## steps  
+1.asdfaodjf  
+2.ladjlfja  
+3.ajofjosaf
+
+# This is a Heading
+- Item 1
+- Item 2
+`,
+      });
+      setLoading(false);
+    }, 100);
+  };
+
   useEffect(() => {
     if (user && !ingredients) {
       fetchIngredients();
@@ -55,40 +79,51 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       <NavBar />
-      <main className="max-w-4xl mx-auto p-8">
+      <main className="max-w-4xl mx-auto p-8 flex flex-col">
         <h2 className="text-2xl font-semibold text-primary mb-4">
           Welcome, {user?.displayName}!
         </h2>
         <p className="text-zinc-600">
           Thinking about what to make from remaining ingredients?
         </p>
-        <button
-          onClick={() => {}}
-          className="flex gap-2 mt-4 pr-4 pl-3 py-2 bg-blue-900 text-white rounded-3xl hover:bg-lime-700 mb-8"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="lucide lucide-wand-sparkles-icon lucide-wand-sparkles"
+        <div className="flex flex-col sm:flex-row my-4 gap-x-2 gap-y-4">
+          <input
+            id="textInput"
+            title="Additional input"
+            placeholder="Optional Input"
+            type="text"
+            value={textInput}
+            onChange={(e) => setTextInput(e.target.value)}
+            className="w-full p-2 border border-zinc-500 rounded"
+          />
+          <button
+            onClick={onGenerateMeal}
+            className="flex justify-center gap-2 pr-4 pl-3 py-2 min-w-45 bg-blue-900 text-white rounded-3xl hover:bg-blue-800"
           >
-            <path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" />
-            <path d="m14 7 3 3" />
-            <path d="M5 6v4" />
-            <path d="M19 14v4" />
-            <path d="M10 2v2" />
-            <path d="M7 8H3" />
-            <path d="M21 16h-4" />
-            <path d="M11 3H9" />
-          </svg>{" "}
-          Generate Meal
-        </button>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="lucide lucide-wand-sparkles-icon lucide-wand-sparkles"
+            >
+              <path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" />
+              <path d="m14 7 3 3" />
+              <path d="M5 6v4" />
+              <path d="M19 14v4" />
+              <path d="M10 2v2" />
+              <path d="M7 8H3" />
+              <path d="M21 16h-4" />
+              <path d="M11 3H9" />
+            </svg>{" "}
+            Generate Meal
+          </button>
+        </div>
         {loading ? (
           <p>Loading...</p>
         ) : aiReply === undefined ? (
@@ -103,10 +138,17 @@ export default function Home() {
             for recipes that you generated in the past.
           </p>
         ) : (
-          <div className="space-y-4">
-            <h3>{aiReply.menuName}</h3>
-            <p>{aiReply.recipeText}</p>
-          </div>
+          <>
+            <div className="border border-blue-300 p-4 mb-4 rounded-3xl bg-blue-100 text-blue-950">
+              {aiReply.reason}
+            </div>
+            <div className="border border-zinc-400 p-6 rounded-3xl">
+              <div className="flex justify-center items-center gap-2">
+                <h1 className="text-2xl ">{aiReply.menuName}</h1>
+              </div>
+              <ReactMarkdown>{aiReply.recipeText}</ReactMarkdown>
+            </div>
+          </>
         )}
       </main>
     </div>

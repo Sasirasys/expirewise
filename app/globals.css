@@ -2,9 +2,34 @@
 
 @theme {
   --color-primary: #305020;
-  --color-green: #A5D6A7;
+  --color-green: #a5d6a7;
 }
 
-body {
+* {
   font-family: Arial, Helvetica, sans-serif;
+}
+
+h1 {
+  font-size: 22px;
+  font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 5px 0;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+ul,
+ol {
+  margin-left: 15px;
+  list-style-position: inside; /* Keeps bullets/numbers within the content flow */
 }
