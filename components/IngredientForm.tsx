@@ -93,7 +93,7 @@ export default function IngredientForm({
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-      <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full mx-4">
+      <div className="bg-white p-6 rounded-3xl shadow-lg max-w-md w-full mx-4">
         <h3 className="text-lg font-semibold mb-4 text-primary">
           {isEditing ? "Edit Ingredient" : "Add Ingredient"}
         </h3>
@@ -148,14 +148,14 @@ export default function IngredientForm({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-primary border border-primary rounded hover:bg-gray-100"
+              className="px-4 py-2 text-primary border border-primary rounded-3xl hover:bg-gray-100"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="px-4 py-2 bg-primary text-white rounded hover:bg-lime-700 disabled:opacity-50"
+              className="px-4 py-2 bg-primary text-white rounded-3xl hover:bg-lime-700 disabled:opacity-50"
             >
               {loading
                 ? isEditing
