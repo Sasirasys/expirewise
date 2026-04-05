@@ -1,0 +1,33 @@
+import type { User } from "firebase/auth";
+
+export interface AuthContextType {
+  user: User | null;
+  loading: boolean;
+}
+
+export interface Ingredient {
+  id: string;
+  name: string;
+  amount: "low" | "medium" | "high";
+  expiry_date: Date;
+  created_at: Date;
+}
+export interface IngredientForAI {
+  id: string;
+  name: string;
+  amount: "low" | "medium" | "high";
+  expiry_date: Date;
+  expiry_status: string;
+}
+
+export interface AIReply {
+  reason: string;
+  menuName: string;
+  recipeText: string;
+}
+
+export interface Recipe {
+  menuName: string;
+  recipeText: string;
+  created_at: Date;
+}

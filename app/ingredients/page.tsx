@@ -14,48 +14,15 @@ import { useAuth } from "@/components/AuthProvider";
 import NavBar from "@/components/NavBar";
 import IngredientForm from "@/components/IngredientForm";
 import DeleteConfirm from "@/components/DeleteConfirm";
+import { Ingredient } from "@/app/interface";
+import { expiryStatus } from "@/utils/expiryStatus";
 
-interface Ingredient {
-  id: string;
-  name: string;
-  amount: "low" | "medium" | "high";
-  expiry_date: Date;
-  created_at: Date;
-}
-
-const expiryStatus = (expiryDate: Date) => {
-  const today = new Date();
-  const diffMs = expiryDate.getTime() - today.setHours(0, 0, 0, 0);
-  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-
-  if (diffDays < 0) {
-    return { label: "Expired", className: "bg-red-100 text-red-700" };
-  }
-  if (diffDays === 0) {
-    return {
-      label: "Expires today",
-      className: "bg-orange-100 text-orange-700",
-    };
-  }
-  if (diffDays <= 3) {
-    return {
-      label: `Expiring in ${diffDays} day${diffDays === 1 ? "" : "s"}`,
-      className: "bg-orange-100 text-orange-700",
-    };
-  }
-  if (diffDays <= 7) {
-    return {
-      label: `Expiring in ${diffDays} days`,
-      className: "bg-yellow-100 text-yellow-700",
-    };
-  }
-  return { label: "Fresh", className: "bg-green-100 text-green-700" };
-};
+const formatter = new Intl.DateTimeFormat("en-GB");
 
 export default function Ingredients() {
   const { user } = useAuth();
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [ingredients, setIngredients] = useState<Ingredient[]>([]);
+  const [ingredients, setIngredients] = useState<Ingredient[] | undefined>();
   const [loading, setLoading] = useState(true);
   const [editingIngredient, setEditingIngredient] = useState<Ingredient | null>(
     null,
@@ -64,10 +31,10 @@ export default function Ingredients() {
     useState<Ingredient | null>(null);
 
   useEffect(() => {
-    if (user) {
+    if (user && !ingredients) {
       fetchIngredients();
     } else {
-      setIngredients([]);
+      setIngredients(undefined);
       setLoading(false);
     }
   }, [user]);
@@ -173,7 +140,7 @@ export default function Ingredients() {
             Add
           </button>
         </div>
-        {loading ? (
+        {loading || !ingredients ? (
           <p>Loading ingredients...</p>
         ) : ingredients.length === 0 ? (
           <p className="text-zinc-600">No ingredients added yet.</p>
@@ -225,7 +192,7 @@ export default function Ingredients() {
                       <span className="capitalize">{ingredient.amount}</span>
                     </p>
                     <p className="text-sm text-zinc-600">
-                      Expires: {ingredient.expiry_date.toLocaleDateString()}
+                      Expires: {formatter.format(ingredient.expiry_date)}
                     </p>
                   </div>
                   <div className="flex flex-col items-end space-y-2">
@@ -254,7 +221,7 @@ export default function Ingredients() {
                       </svg>
                     </button>
                     <p className="text-xs text-zinc-500">
-                      Added: {ingredient.created_at.toLocaleDateString()}
+                      Added: {formatter.format(ingredient.created_at)}
                     </p>
                   </div>
                 </div>

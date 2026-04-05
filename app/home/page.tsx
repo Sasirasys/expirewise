@@ -2,9 +2,55 @@
 
 import { useAuth } from "@/components/AuthProvider";
 import NavBar from "@/components/NavBar";
+import { db } from "@/utils/firebase.browser";
+import { collection, query, orderBy, getDocs } from "firebase/firestore";
+import { useEffect, useState } from "react";
+import { AIReply, IngredientForAI } from "@/app/interface";
+import { expiryStatus } from "@/utils/expiryStatus";
+import Link from "next/link";
 
 export default function Home() {
   const { user } = useAuth();
+  const [ingredients, setIngredients] = useState<
+    IngredientForAI[] | undefined
+  >();
+  const [loading, setLoading] = useState(true);
+  const [aiReply, setAiReply] = useState<AIReply | undefined>();
+
+  const fetchIngredients = async () => {
+    if (!user) return;
+    try {
+      const ingredientsRef = collection(db, "users", user.uid, "ingredients");
+      const q = query(ingredientsRef, orderBy("created_at", "desc"));
+      const querySnapshot = await getDocs(q);
+      const ingredientsData: IngredientForAI[] = [];
+      querySnapshot.forEach((doc) => {
+        const data = doc.data();
+
+        ingredientsData.push({
+          id: doc.id,
+          name: data.name,
+          amount: data.amount,
+          expiry_date: data.expiry_date.toDate(),
+          expiry_status: expiryStatus(data.expiry_date.toDate()).label,
+        });
+      });
+      setIngredients(ingredientsData);
+      console.log(ingredientsData);
+    } catch (error) {
+      console.error("Error fetching ingredients:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (user && !ingredients) {
+      fetchIngredients();
+    } else {
+      setIngredients(undefined);
+    }
+  }, [user]);
 
   return (
     <div className="min-h-screen">
@@ -43,6 +89,25 @@ export default function Home() {
           </svg>{" "}
           Generate Meal
         </button>
+        {loading ? (
+          <p>Loading...</p>
+        ) : aiReply === undefined ? (
+          <p className="text-zinc-600">
+            See{" "}
+            <Link
+              href="/history"
+              className="font-bold text-primary underline underline-offset-2"
+            >
+              Recipe History
+            </Link>{" "}
+            for recipes that you generated in the past.
+          </p>
+        ) : (
+          <div className="space-y-4">
+            <h3>{aiReply.menuName}</h3>
+            <p>{aiReply.recipeText}</p>
+          </div>
+        )}
       </main>
     </div>
   );

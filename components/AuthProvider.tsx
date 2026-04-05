@@ -10,11 +10,7 @@ import {
 import { useRouter, usePathname } from "next/navigation";
 import { auth, onAuthStateChanged } from "@/utils/firebase.browser";
 import type { User } from "firebase/auth";
-
-interface AuthContextType {
-  user: User | null;
-  loading: boolean;
-}
+import { AuthContextType } from "@/app/interface";
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
