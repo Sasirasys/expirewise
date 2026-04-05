@@ -51,8 +51,8 @@ export default function Profile() {
     <div className="min-h-screen">
       <NavBar />
       <main className="max-w-4xl mx-auto p-8">
-        <div className="rounded-lg border border-zinc-200 p-6">
-          <h2 className="text-2xl font-semibold text-black mb-6">Profile</h2>
+        <div className="rounded-lg border border-zinc-400 p-6 shadow">
+          <h2 className="text-2xl font-semibold text-primary mb-6">Profile</h2>
 
           {user ? (
             <div className="space-y-6">
@@ -102,7 +102,7 @@ export default function Profile() {
 
               <button
                 onClick={handleSignOut}
-                className="rounded-lg bg-red-600 px-6 py-2 text-white transition hover:bg-red-700"
+                className="rounded-lg bg-rose-700 px-6 py-2 text-white transition hover:bg-red-600"
               >
                 Sign Out
               </button>

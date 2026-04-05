@@ -144,25 +144,35 @@ export default function Input() {
     <div className="min-h-screen">
       <NavBar />
       <main className="max-w-4xl mx-auto p-8">
-        <h2 className="text-2xl font-semibold text-black mb-4">
-          Input Ingredients
-        </h2>
-        <p className="text-zinc-600 mb-6">
-          Add new ingredients with their expiration dates.
-        </p>
-        <button
-          onClick={() => {
-            setEditingIngredient(null);
-            setIsFormOpen(true);
-          }}
-          className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 mb-8"
-        >
-          Add Ingredient
-        </button>
-
-        <h3 className="text-xl font-semibold text-black mb-4">
-          Your Ingredients
-        </h3>
+        <div className="flex w-full justify-between">
+          <h2 className="text-2xl font-semibold text-primary mb-4">
+            Your Ingredients
+          </h2>
+          <button
+            onClick={() => {
+              setEditingIngredient(null);
+              setIsFormOpen(true);
+            }}
+            className="flex gap-2 pr-4 pl-3 py-2 bg-primary text-white rounded hover:bg-lime-700 mb-8"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="lucide lucide-plus-icon lucide-plus"
+            >
+              <path d="M5 12h14" />
+              <path d="M12 5v14" />
+            </svg>{" "}
+            Add
+          </button>
+        </div>
         {loading ? (
           <p>Loading ingredients...</p>
         ) : ingredients.length === 0 ? (
@@ -172,11 +182,37 @@ export default function Input() {
             {ingredients.map((ingredient) => (
               <div
                 key={ingredient.id}
-                className="border rounded-lg p-4 bg-white shadow"
+                className="border border-zinc-400 rounded-lg p-4 bg-white shadow"
               >
                 <div className="flex justify-between items-start gap-4">
                   <div>
-                    <h4 className="font-semibold text-lg">{ingredient.name}</h4>
+                    <div className="flex gap-1 items-center">
+                      <h4 className="font-semibold text-lg">
+                        {ingredient.name}
+                      </h4>
+                      <button
+                        onClick={() => handleEdit(ingredient)}
+                        className="px-2 py-1 text-sm text-primary rounded hover:text-lime-700"
+                        title="edit"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="lucide lucide-pencil-line-icon lucide-pencil-line"
+                        >
+                          <path d="M13 21h8" />
+                          <path d="m15 5 4 4" />
+                          <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+                        </svg>
+                      </button>
+                    </div>
                     <div className="flex flex-wrap gap-2 mb-2">
                       <span
                         className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ${expiryStatus(ingredient.expiry_date).className}`}
@@ -193,25 +229,33 @@ export default function Input() {
                     </p>
                   </div>
                   <div className="flex flex-col items-end space-y-2">
-                    <div className="flex flex-col items-end space-y-2">
-                      <div className="flex gap-2">
-                        <button
-                          onClick={() => handleEdit(ingredient)}
-                          className="px-3 py-1 text-sm bg-gray-500 text-white rounded hover:bg-gray-600"
-                        >
-                          Edit
-                        </button>
-                        <button
-                          onClick={() => handleDeleteClick(ingredient)}
-                          className="px-3 py-1 text-sm bg-red-500 text-white rounded hover:bg-red-600"
-                        >
-                          Delete
-                        </button>
-                      </div>
-                      <p className="text-xs text-zinc-500">
-                        Added: {ingredient.created_at.toLocaleDateString()}
-                      </p>
-                    </div>
+                    <button
+                      onClick={() => handleDeleteClick(ingredient)}
+                      className="px-1 py-1 text-sm text-rose-700 rounded hover:text-red-600"
+                      title="delete"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="lucide lucide-trash2-icon lucide-trash-2"
+                      >
+                        <path d="M10 11v6" />
+                        <path d="M14 11v6" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                        <path d="M3 6h18" />
+                        <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                      </svg>
+                    </button>
+                    <p className="text-xs text-zinc-500">
+                      Added: {ingredient.created_at.toLocaleDateString()}
+                    </p>
                   </div>
                 </div>
               </div>

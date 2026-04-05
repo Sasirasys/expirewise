@@ -28,14 +28,14 @@ export default function DeleteConfirm({
           <button
             type="button"
             onClick={onCancel}
-            className="px-4 py-2 border rounded text-gray-700 hover:bg-gray-100"
+            className="px-4 py-2 border border-rose-700 rounded text-rose-700 hover:bg-gray-100"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600"
+            className="px-4 py-2 bg-rose-700 text-white rounded hover:bg-red-600"
           >
             Delete
           </button>

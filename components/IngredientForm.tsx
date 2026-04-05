@@ -94,7 +94,7 @@ export default function IngredientForm({
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
       <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full mx-4">
-        <h3 className="text-lg font-semibold mb-4">
+        <h3 className="text-lg font-semibold mb-4 text-primary">
           {isEditing ? "Edit Ingredient" : "Add Ingredient"}
         </h3>
         <form onSubmit={handleSubmit}>
@@ -107,7 +107,7 @@ export default function IngredientForm({
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full p-2 border rounded"
+              className="w-full p-2 border border-zinc-500 rounded"
               required
             />
           </div>
@@ -121,7 +121,7 @@ export default function IngredientForm({
               onChange={(e) =>
                 setAmount(e.target.value as "low" | "medium" | "high")
               }
-              className="w-full p-2 border rounded"
+              className="w-full p-2 border border-zinc-500 rounded"
             >
               <option value="low">Low</option>
               <option value="medium">Medium</option>
@@ -140,7 +140,7 @@ export default function IngredientForm({
               type="date"
               value={expiryDate}
               onChange={(e) => setExpiryDate(e.target.value)}
-              className="w-full p-2 border rounded"
+              className="w-full p-2 border border-zinc-500 rounded"
               required
             />
           </div>
@@ -148,14 +148,14 @@ export default function IngredientForm({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-gray-600 border rounded hover:bg-gray-100"
+              className="px-4 py-2 text-primary border border-primary rounded hover:bg-gray-100"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 disabled:opacity-50"
+              className="px-4 py-2 bg-primary text-white rounded hover:bg-lime-700 disabled:opacity-50"
             >
               {loading
                 ? isEditing
