@@ -3,7 +3,13 @@
 import { useAuth } from "@/components/AuthProvider";
 import NavBar from "@/components/NavBar";
 import { db } from "@/utils/firebase.browser";
-import { collection, query, orderBy, getDocs } from "firebase/firestore";
+import {
+  collection,
+  query,
+  orderBy,
+  getDocs,
+  addDoc,
+} from "firebase/firestore";
 import { useEffect, useState } from "react";
 import { AIReply, IngredientForAI } from "@/app/interface";
 import { expiryStatus } from "@/utils/expiryStatus";
@@ -28,20 +34,44 @@ export default function Home() {
       const ingredientsData: IngredientForAI[] = [];
       querySnapshot.forEach((doc) => {
         const data = doc.data();
+        const generated_expiry_status = expiryStatus(
+          data.expiry_date.toDate(),
+        ).label;
 
-        ingredientsData.push({
-          id: doc.id,
-          name: data.name,
-          amount: data.amount,
-          expiry_date: data.expiry_date.toDate(),
-          expiry_status: expiryStatus(data.expiry_date.toDate()).label,
-        });
+        // Don't send expired ingredients to agent
+        if (generated_expiry_status !== "Expired") {
+          ingredientsData.push({
+            id: doc.id,
+            name: data.name,
+            amount: data.amount,
+            expiry_date: data.expiry_date.toDate(),
+            expiry_status: generated_expiry_status,
+          });
+        }
       });
       setIngredients(ingredientsData);
     } catch (error) {
       console.error("Error fetching ingredients:", error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const addRecipe = async (userId: string, recipeData: AIReply) => {
+    try {
+      // Reference the path users/{id}/recipe
+      const recipeCollectionRef = collection(db, "users", userId, "recipe");
+
+      const docRef = await addDoc(recipeCollectionRef, {
+        reason: recipeData.reason,
+        menuName: recipeData.menuName,
+        recipeText: recipeData.recipeText,
+        createdAt: new Date(),
+      });
+
+      console.log("Recipe added with ID: ", docRef.id);
+    } catch (e) {
+      console.error("Error adding recipe: ", e);
     }
   };
 
@@ -68,10 +98,18 @@ export default function Home() {
         ingredients: ingredients,
       }), // Body must be a string or Buffer
     });
-    console.log("res", response);
-    const data = await response.json();
-    console.log(data);
-    setAiReply(data);
+
+    if (!response.ok) {
+      setAiReply({
+        reason: "Error occured, please try again.",
+        menuName: undefined,
+        recipeText: undefined,
+      });
+    } else {
+      const data = await response.json();
+      addRecipe(user.uid, data);
+      setAiReply(data);
+    }
     setLoading(false);
   };
 
@@ -146,15 +184,23 @@ export default function Home() {
           </p>
         ) : (
           <>
-            <div className="border border-blue-300 p-4 mb-4 rounded-3xl bg-blue-100 text-blue-950">
-              {aiReply.reason}
-            </div>
-            <div className="border border-zinc-400 p-6 rounded-3xl">
-              <div className="flex justify-center items-center gap-2">
-                <h1 className="text-2xl ">{aiReply.menuName}</h1>
+            {aiReply.reason && (
+              <div className="border border-blue-300 p-4 mb-4 rounded-3xl bg-blue-100 text-blue-950">
+                {aiReply.reason}
               </div>
-              <ReactMarkdown>{aiReply.recipeText}</ReactMarkdown>
-            </div>
+            )}
+            {(aiReply.menuName || aiReply.recipeText) && (
+              <div className="border border-zinc-400 p-6 rounded-3xl">
+                {aiReply.menuName && (
+                  <div className="flex justify-center items-center gap-2">
+                    <h1 className="text-2xl ">{aiReply.menuName}</h1>
+                  </div>
+                )}
+                {aiReply.recipeText && (
+                  <ReactMarkdown>{aiReply.recipeText}</ReactMarkdown>
+                )}
+              </div>
+            )}
           </>
         )}
       </main>

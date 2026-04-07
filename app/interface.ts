@@ -22,8 +22,8 @@ export interface IngredientForAI {
 
 export interface AIReply {
   reason: string;
-  menuName: string;
-  recipeText: string;
+  menuName: string | undefined;
+  recipeText: string | undefined;
 }
 
 export interface Recipe {
