@@ -60,7 +60,7 @@ export default function Home() {
   const addRecipe = async (userId: string, recipeData: AIReply) => {
     try {
       // Reference the path users/{id}/recipe
-      const recipeCollectionRef = collection(db, "users", userId, "recipe");
+      const recipeCollectionRef = collection(db, "users", userId, "recipes");
 
       const docRef = await addDoc(recipeCollectionRef, {
         reason: recipeData.reason,
@@ -183,7 +183,7 @@ export default function Home() {
             for recipes that you generated in the past.
           </p>
         ) : (
-          <>
+          <div>
             {aiReply.reason && (
               <div className="border border-blue-300 p-4 mb-4 rounded-3xl bg-blue-100 text-blue-950">
                 {aiReply.reason}
@@ -192,7 +192,7 @@ export default function Home() {
             {(aiReply.menuName || aiReply.recipeText) && (
               <div className="border border-zinc-400 p-6 rounded-3xl">
                 {aiReply.menuName && (
-                  <div className="flex justify-center items-center gap-2">
+                  <div className="flex justify-center text-center items-center gap-2">
                     <h1 className="text-2xl ">{aiReply.menuName}</h1>
                   </div>
                 )}
@@ -201,7 +201,7 @@ export default function Home() {
                 )}
               </div>
             )}
-          </>
+          </div>
         )}
       </main>
     </div>

@@ -27,7 +27,9 @@ export interface AIReply {
 }
 
 export interface Recipe {
+  id: string;
   menuName: string;
+  reason: string;
   recipeText: string;
-  created_at: Date;
+  createdAt: Date;
 }

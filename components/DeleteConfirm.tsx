@@ -2,14 +2,14 @@
 
 interface DeleteConfirmProps {
   isOpen: boolean;
-  ingredientName: string;
+  itemName: string;
   onCancel: () => void;
   onConfirm: () => void;
 }
 
 export default function DeleteConfirm({
   isOpen,
-  ingredientName,
+  itemName,
   onCancel,
   onConfirm,
 }: DeleteConfirmProps) {
@@ -21,7 +21,7 @@ export default function DeleteConfirm({
         <h3 className="text-lg font-semibold mb-3">Confirm Deletion</h3>
         <p className="text-sm text-zinc-700 mb-6">
           Are you sure you want to delete{" "}
-          <span className="font-semibold">{ingredientName}</span>? This cannot
+          <span className="font-semibold">{itemName}</span>? This cannot
           be undone.
         </p>
         <div className="flex justify-end gap-2">

@@ -111,8 +111,8 @@ export default function Ingredients() {
     <div className="min-h-screen">
       <NavBar />
       <main className="max-w-4xl mx-auto p-8">
-        <div className="flex w-full justify-between">
-          <h2 className="text-2xl font-semibold text-primary mb-4">
+        <div className="flex w-full justify-between items-center mb-4">
+          <h2 className="text-2xl font-semibold text-primary">
             Your Ingredients
           </h2>
           <button
@@ -120,7 +120,7 @@ export default function Ingredients() {
               setEditingIngredient(null);
               setIsFormOpen(true);
             }}
-            className="flex gap-2 pr-4 pl-3 py-2 bg-primary text-white rounded-3xl hover:bg-lime-700 mb-8"
+            className="flex gap-2 pr-4 pl-3 py-2 bg-primary text-white rounded-3xl hover:bg-lime-700"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -237,7 +237,7 @@ export default function Ingredients() {
         />
         <DeleteConfirm
           isOpen={!!ingredientToDelete}
-          ingredientName={ingredientToDelete?.name ?? "this ingredient"}
+          itemName={ingredientToDelete?.name ?? "this ingredient"}
           onCancel={handleCancelDelete}
           onConfirm={handleDeleteConfirm}
         />
